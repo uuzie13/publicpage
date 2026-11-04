@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>상하이 여행 일정 (26.11.13 - 11.15)</title>
+    <style>
+        :root {
+            /* 요청하신 그라디언트 테마 */
+            --theme-gradient: linear-gradient(90deg, rgba(243, 0, 14, 1) 0%, rgba(242, 80, 22, 1) 14%, rgba(101, 150, 243, 1) 29%, rgba(131, 179, 102, 1) 43%, rgba(211, 164, 234, 1) 57%, rgba(234, 208, 148, 1) 71%, rgba(178, 220, 226, 1) 86%, rgba(215, 234, 172, 1) 100%);
+            
+            /* 그라디언트에서 추출한 포인트 컬러들 */
+            --primary: rgba(242, 80, 22, 1);    /* 주황색 (타이틀, 시간 강조) */
+            --color-blue: rgba(101, 150, 243, 1); /* 파란색 (복사 버튼) */
+            --color-green: rgba(131, 179, 102, 1);/* 초록색 (전화 버튼) */
+            --color-red: rgba(243, 0, 14, 1);     /* 빨간색 (긴급, 지도 버튼) */
+
+            --bg: #f4f5f7;
+            --text-main: #172b4d;
+            --text-sub: #5e6c84;
+            --border: #dfe1e6;
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: var(--bg); 
+            margin: 0; padding: 0; color: var(--text-main); line-height: 1.5; 
+        }
+        
+        /* 헤더 그라디언트 적용 */
+        header { 
+            background: var(--theme-gradient); 
+            color: white; padding: 25px 15px; text-align: center; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15); 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* 텍스트 가독성 확보 */
+        }
+        header h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+        header p { margin: 5px 0 0 0; font-size: 0.95rem; font-weight: 600; }
+        
+        .container { padding: 15px; max-width: 600px; margin: 0 auto; }
+        
+        /* Box Styles (상단 그라디언트 라인 추가) */
+        .box { 
+            background: white; border-radius: 8px; padding: 20px 15px 15px; margin-bottom: 15px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; overflow: hidden;
+        }
+        .box::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+            background: var(--theme-gradient);
+        }
+        .box h2 { margin: 0 0 10px 0; font-size: 1.1rem; color: var(--primary); }
+        .details { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 12px; }
+        
+        /* Accordion */
+        .accordion { 
+            background: white; color: var(--text-main); cursor: pointer; padding: 16px; 
+            width: 100%; border: none; text-align: left; outline: none; font-size: 1.1rem; 
+            font-weight: bold; border-radius: 8px; margin-bottom: 8px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; 
+        }
+        .accordion.active, .accordion:active { background-color: #f0f2f5; }
+        .accordion.emergency { border-left: 4px solid var(--color-red); color: var(--color-red); }
+        
+        .panel { 
+            padding: 0 15px; background-color: white; display: none; overflow: hidden; 
+            border-radius: 0 0 8px 8px; margin-top: -10px; margin-bottom: 15px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+        }
+        
+        /* Timeline Items */
+        .timeline-item { padding: 16px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
+        .timeline-item:last-child { border-bottom: none; }
+        .time-label { font-weight: 800; color: var(--primary); min-width: 45px; font-size: 0.95rem; padding-top: 2px; }
+        .timeline-content { flex: 1; }
+        .timeline-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; }
+        .timeline-box { background: #fff8f8; border-radius: 6px; padding: 10px; margin-top: 8px; border-left: 3px solid var(--color-red); }
+        
+        /* Buttons (그라디언트 테마 색상 적용) */
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .btn { 
+            border: none; padding: 6px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;
+            text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; color: white; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .btn-copy { background: var(--color-blue); }
+        .btn-tel { background: var(--color-green); }
+        .btn-map { background: var(--primary); }
+
+        /* Toast Message */
+        #toast {
+            visibility: hidden; min-width: 200px; background-color: rgba(0,0,0,0.8); 
+            color: #fff; text-align: center; border-radius: 20px; padding: 12px 20px; 
+            position: fixed; z-index: 1000; left: 50%; bottom: 30px; font-size: 0.9rem; 
+            transform: translateX(-50%); opacity: 0; transition: opacity 0.3s, visibility 0.3s;
+        }
+        #toast.show { visibility: visible; opacity: 1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>상하이 여행 일정표</h1>
+    <p>2026.11.13 - 11.15</p>
+</header>
+
+<div class="container">
+    
+    <!-- 1. 핵심 숙소 정보 (고정) -->
+    <div class="box">
+        <h2>🏨 베이스캠프 (숙소)</h2>
+        <div class="timeline-title">
+            아투어 호텔 상하이 루자쭈이 푸동 사우스 로드<br>
+            <span style="font-size:0.9rem; color:var(--text-sub); font-weight:normal;">(上海陆家嘴浦东南路亚朵酒店)</span>
+        </div>
+        <div class="details">
+            주소: No. 1351 Pudong South Road, 푸동신구<br>
+            중문 주소: 上海市浦东新区浦东南路1351号<br>
+            체크인: 14:00 이후 / 체크아웃: 14:00 이전<br>
+            예약번호: 1688901198038371 / PIN: 4109
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-copy" onclick="copyText('上海陆家嘴浦东南路亚朵酒店')">📋 中명칭 복사</button>
+            <button class="btn btn-copy" onclick="copyText('上海市浦东新区浦东南路1351号')">📋 中주소 복사</button>
+            <button class="btn btn-copy" onclick="copyText('No. 1351 Pudong South Road')">📋 EN주소 복사</button>
+            <a class="btn btn-tel" href="tel:+86-21-68879998">📞 전화걸기</a>
+            <a class="btn btn-map" href="https://ditu.amap.com/search?query=上海市浦东新区浦东南路1351号" target="_blank">🗺️ 고덕지도</a>
+        </div>
+    </div>
+
+    <!-- 2. 일자별 상세 일정 -->
+    <button class="accordion">Day 1: 11/13 (금) <span>▼</span></button>
+    <div class="panel">
+        <div class="timeline-item">
+            <div class="time-label">06:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">공항 출발 및 수속</div>
+                <div class="details">- 공항 출발 택시<br>- 6시 라운지 오픈<br>- 면세 수령</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">09:05</div>
+            <div class="timeline-content">
+                <div class="timeline-title">인천 2터미널 출발 ✈️</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">10:05</div>
+            <div class="timeline-content">
+                <div class="timeline-title">푸동 1터미널 도착</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">11:30</div>
+            <div class="timeline-content">
+                <div class="timeline-title">호텔에 짐 맡기고 점심</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">13:30</div>
+            <div class="timeline-content">
+                <div class="timeline-title">우캉루(Wukang Road) 구경</div>
+                <div class="details">- 우캉루에서부터 위로 올라가면서 구경<br>- wuzhong 시장, yeetlemon</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('武康路')">📋 복사</button>
+                    <a class="btn btn-map" href="https://ditu.amap.com/search?query=武康路" target="_blank">🗺️ 지도</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">16:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">카페 및 티엔즈팡(Tianzifang)</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('田子坊')">📋 복사</button>
+                    <a class="btn btn-map" href="https://ditu.amap.com/search?query=田子坊" target="_blank">🗺️ 지도</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">18:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">저녁 식사</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">19:30</div>
+            <div class="timeline-content">
+                <div class="timeline-title">동방명주에서 페리(渡口)</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('东方明珠')">📋 복사</button>
+                    <a class="btn btn-map" href="https://ditu.amap.com/search?query=东方明珠" target="_blank">🗺️ 지도</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">21:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">ALDI 奥乐齐(浦东世茂店) 쇼핑</div>
+                <div class="details">- 22시까지 운영</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('ALDI奥乐齐(浦东世茂店)')">📋 복사</button>
+                    <a class="btn btn-map" href="https://ditu.amap.com/search?query=ALDI奥乐齐(浦东世茂店)" target="_blank">🗺️ 지도</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="accordion">Day 2: 11/14 (토) <span>▼</span></button>
+    <div class="panel">
+        <div class="timeline-item">
+            <div class="time-label">10:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">Rock Bund (洛克·外滩源)</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('洛克·外滩源')">📋 복사</button>
+                    <a class="btn btn-map" href="https://ditu.amap.com/search?query=洛克·外滩源" target="_blank">🗺️ 지도</a>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">12:30</div>
+            <div class="timeline-content">
+                <div class="timeline-title">점심 및 강가 산책</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">17:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">저녁 식사</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">18:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">왕홍체험 & 촬영</div>
+                <div class="timeline-box">
+                    <div style="font-weight:bold; color:var(--color-red); margin-bottom:5px;">📸 왕홍 예약 상세 (2인)</div>
+                    <div class="details" style="margin-bottom:8px;">
+                        주소: 丽水路88号203<br>
+                        비고: 위챗 선금 입금완료 / 클렌징티슈 챙겨가기<br>
+                        <span style="font-size:0.8rem;">*지각 주의 (10분 2벌, 15분 1벌, 30분 메이크업 불가)</span>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-copy" onclick="copyText('丽水路88号203')">📋 주소 복사</button>
+                        <a class="btn btn-map" href="https://ditu.amap.com/search?query=丽水路88号203" target="_blank">🗺️ 고덕지도</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="accordion">Day 3: 11/15 (일) <span>▼</span></button>
+    <div class="panel">
+        <div class="timeline-item">
+            <div class="time-label">08:30~11:00</div>
+            <div class="timeline-content">
+                <div class="timeline-title">조식</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">13:30</div>
+            <div class="timeline-content">
+                <div class="timeline-title">공항 출발 택시</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">16:25</div>
+            <div class="timeline-content">
+                <div class="timeline-title">푸동 1터미널 출발 ✈️</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="time-label">19:20</div>
+            <div class="timeline-content">
+                <div class="timeline-title">인천 2터미널 도착</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 비상 연락처 (접기/펼치기) -->
+    <button class="accordion emergency">🚨 비상 연락처 <span>▼</span></button>
+    <div class="panel">
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-title">🇨🇳 중국 현지 긴급 번호</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('110')">📋 공안(경찰) 110</button>
+                    <a class="btn btn-tel" href="tel:110">📞 통화</a>
+                    <button class="btn btn-copy" onclick="copyText('120')">📋 구급차 120</button>
+                    <a class="btn btn-tel" href="tel:120">📞 통화</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-title">🇰🇷 주상하이 대한민국 총영사관</div>
+                <div class="details" style="margin-bottom:8px;">일반: +86-21-6295-5000<br>긴급당직: +86-138-1650-9503</div>
+                <div class="btn-group">
+                    <button class="btn btn-copy" onclick="copyText('+86-138-1650-9503')">📋 긴급번호 복사</button>
+                    <a class="btn btn-tel" href="tel:+86-21-6295-5000">📞 일반</a>
+                    <a class="btn btn-tel" href="tel:+86-138-1650-9503">📞 긴급</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <div class="timeline-title">💳 주요 카드사 해외 분실신고</div>
+                <div class="details" style="margin-bottom:4px;">신한카드 (+82-2-3420-7000)</div>
+                <div class="btn-group" style="margin-bottom: 12px;">
+                    <a class="btn btn-tel" href="tel:+82-2-3420-7000">📞 신한 통화</a>
+                </div>
+                
+                <div class="details" style="margin-bottom:4px;">KB국민카드 (+82-2-6300-7300)</div>
+                <div class="btn-group" style="margin-bottom: 12px;">
+                    <a class="btn btn-tel" href="tel:+82-2-6300-7300">📞 KB 통화</a>
+                </div>
+
+                <div class="details" style="margin-bottom:4px;">삼성카드 (+82-2-2000-8100)</div>
+                <div class="btn-group" style="margin-bottom: 12px;">
+                    <a class="btn btn-tel" href="tel:+82-2-2000-8100">📞 삼성 통화</a>
+                </div>
+
+                <div class="details" style="margin-bottom:4px;">현대카드 (+82-2-3015-9000)</div>
+                <div class="btn-group">
+                    <a class="btn btn-tel" href="tel:+82-2-3015-9000">📞 현대 통화</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="toast">복사되었습니다</div>
+
+<script>
+    // 아코디언 동작 스크립트
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var span = this.querySelector("span");
+            var panel = this.nextElementSibling;
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+                span.innerText = "▼";
+            } else {
+                panel.style.display = "block";
+                span.innerText = "▲";
+            }
+        });
+    }
+
+    // 첫 번째 아코디언(Day 1) 기본으로 열어두기
+    if (acc.length > 0) {
+        acc[0].click();
+    }
+
+    // 텍스트 클립보드 복사 및 토스트 알림 스크립트
+    function copyText(text) {
+        var tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast();
+    }
+
+    function showToast() {
+        var toast = document.getElementById("toast");
+        toast.className = "show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2000);
+    }
+</script>
+
+</body>
+</html>
