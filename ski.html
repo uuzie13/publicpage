@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스키장 13곳 운영시간·요금·웹캠</title>
+<meta name="claude:search" content="국내 스키장 13곳의 26/27시즌 운영시간, 대인 리프트 주중·주말 정상가와 카드할인가, 웹캠과 오픈 슬로프 바로가기를 한 페이지에 모은 비교표입니다. 카드와 표 보기를 전환하고 지역으로 거르거나 이름으로 찾을 수 있으며, 표는 탭 구분 텍스트로 복사됩니다. 밝은 회색 바탕에 흰 카드와 민트 포인트의 정리 페이지입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE 간결한 사내 정리 문서, 숫자가 먼저 보이게
+   IDEA 리프트 매표소 요금판: 스키장별 카드 한 장이 한 개의 요금판
+   PICTURE 상단에 가장 짧은 권종 주말 정상가와 카드할인가 막대 비교
+   COLOUR and TYPE 클레이 민트 2.0 토큰(회색 바탕, 흰 표면, 검정 CTA, 민트 강조), Pretendard
+   LAYOUT 요약 막대 → 필터 → 카드 그리드/표 → 메모 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f7,#151719);--sf:light-dark(#fff,#1c1e20);--ink:light-dark(#181a1c,#fff);
+--ink2:light-dark(rgba(24,26,28,.78),rgba(228,230,232,.78));--ink3:light-dark(rgba(24,26,28,.56),rgba(228,230,232,.47));
+--line:light-dark(rgba(24,26,28,.11),rgba(228,230,232,.1));--fill:light-dark(rgba(0,0,51,.04),rgba(228,230,232,.06));
+--mint:#0cefd3;--mint2:light-dark(#b0ffeb,rgba(12,239,211,.28));--mint6:light-dark(#00a39b,#00ddc2);--mintbg:light-dark(#e6fff8,rgba(12,239,211,.12));
+--blue:light-dark(#086ade,#80b8ff);--bluebg:light-dark(#edf7ff,rgba(26,124,255,.14));
+--warn:light-dark(#bb4500,#ffba77);--warnbg:light-dark(#fff5ed,rgba(255,132,0,.12));
+--cta:light-dark(#000,#fff);--ctat:light-dark(#fff,#181a1c);--sh:0 2px 8px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.3))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:stretch}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+.lead{color:var(--ink2);margin:0 0 16px;max-width:36em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;background:var(--sf);font-size:14px;color:var(--ink2);box-shadow:var(--sh)}
+.pill b{color:var(--ink)}
+.hub{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--cta);color:var(--ctat);text-decoration:none;max-width:420px}
+.hub b{display:block;font-size:16px}.hub span{font-size:13px;opacity:.75}.hub i{margin-left:auto;font-style:normal;font-size:20px}
+.board{background:var(--sf);border-radius:20px;padding:20px 22px;box-shadow:var(--sh)}
+.board h2{font-size:16px;margin:0 0 4px}
+.board p{margin:0 0 10px;font-size:13px;color:var(--ink3)}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 6.6em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.bar .t{position:relative;height:14px;background:var(--fill);border-radius:9999px;overflow:hidden}
+.bar .f,.bar .c{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;transform-origin:left;animation:g .6s cubic-bezier(.33,0,.2,1) both}
+.bar .f{background:var(--mint2)}.bar .c{background:var(--mint)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;line-height:1.25}
+.bar small{display:block;color:var(--ink3);font-weight:400;font-size:12px}
+@keyframes g{from{transform:scaleX(0)}}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hd">
+  <div>
+    <h1>스키장 13곳 운영시간, 대인 요금, 웹캠</h1>
+    <p class="lead">26/27시즌 정상가와 제휴 카드할인가를 2026년 12월 11일 기준으로 모았습니다. 10곳은 공식 홈페이지에서 확인했고, 웰리힐리파크·오크밸리·무주 덕유산은 직접 확인해 주신 정보입니다.</p>
+    <div class="meta">
+      <span class="pill">공식 확인 <b>10곳</b></span>
+      <span class="pill">직접 확인 정보 <b>3곳</b></span>
+      <span class="pill">요금 미확인 <b>지산</b></span>
+    </div>
+    <a class="hub" href="https://slopecam.kr/" target="_blank" rel="noopener"><div><b>전국 스키장 웹캠 모아보기</b><span>slopecam.kr</span></div><i>↗</i></a>
+  </div>
+  <div class="board">
+    <h2>가장 짧은 권종 주말 요금</h2>
+    <p>야간·심야처럼 시간대가 정해진 권종은 빼고 비교했습니다. 카드할인가는 성수기 주말 할인율로 계산했습니다.</p>
+    <div class="lg"><span><i style="background:var(--mint2)"></i>정상가</span><span><i style="background:var(--mint)"></i>카드할인가</span></div>
+    <div id="bars"></div>
+  </div>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:32px 0 16px}
+.chip{min-height:40px;padding:0 16px;border-radius:9999px;border:1px solid var(--line);background:var(--sf);font:inherit;font-size:15px;color:var(--ink2);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cta);color:var(--ctat);border-color:var(--cta)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,.seg button:focus-visible{outline:2px solid var(--mint6);outline-offset:2px}
+.sp{flex:1}
+input[type=search]{min-height:44px;width:min(260px,100%);padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:inherit;font-size:16px}
+.seg{display:inline-flex;background:var(--fill);border-radius:12px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:10px;background:none;font:inherit;font-size:15px;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);font-weight:600;box-shadow:var(--sh)}
+</style>
+<div class="tools">
+  <div id="regions" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <span class="sp"></span>
+  <input id="q" type="search" placeholder="스키장 이름 검색" aria-label="스키장 이름 검색">
+  <div class="seg" role="group" aria-label="보기 방식">
+    <button id="vCard" aria-pressed="true">카드</button>
+    <button id="vTable" aria-pressed="false">표</button>
+  </div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.card{background:var(--sf);border-radius:16px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ch h3{margin:0;font-size:19px;line-height:1.3}
+.ch .rg{font-size:13px;color:var(--ink3)}
+.bd{flex:none;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;background:var(--mintbg);color:var(--mint6);white-space:nowrap}
+.bd.u{background:var(--bluebg);color:var(--blue)}.bd.no{background:var(--warnbg);color:var(--warn)}
+.lb{font-size:13px;color:var(--ink3);margin-bottom:4px}
+.hr{font-size:15px;color:var(--ink2)}
+.pr{width:100%;border-collapse:collapse;font-size:15px}
+.pr th{font-size:13px;font-weight:500;color:var(--ink3);text-align:right;padding:0 0 4px}
+.pr th:first-child{text-align:left}
+.pr td{padding:7px 0;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:top}
+.pr td:first-child{text-align:left;color:var(--ink2);white-space:normal;padding-right:8px}
+.pr small{display:block;font-size:13px;color:var(--mint6);font-weight:600}
+.cd{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.cd b{color:var(--ink)}
+.note{font-size:13px;color:var(--ink3);margin:0}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
+.btn.pri{background:var(--cta);color:var(--ctat);border-color:var(--cta)}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.empty{padding:40px;text-align:center;color:var(--ink3);background:var(--sf);border-radius:16px}
+</style>
+<main>
+  <div id="cards" class="grid"></div>
+</main>
+
+<style>
+.tw{background:var(--sf);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tbar span{font-size:14px;color:var(--ink3)}
+.scroll{overflow-x:auto}
+table.big{width:100%;border-collapse:collapse;font-size:14px}
+table.big th{font-size:13px;font-weight:600;color:var(--ink3);text-align:left;padding:12px 14px;background:var(--fill);white-space:nowrap}
+table.big td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+table.big td:first-child{font-weight:600;white-space:nowrap}
+table.big a{color:var(--mint6);font-weight:600;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-weight:500}.stack td:empty{display:none}.stack tr+tr{border-top:1px solid var(--line)}}
+</style>
+<section id="tableView" hidden>
+  <div class="tw">
+    <div class="tbar"><span>엑셀이나 구글 시트에 붙여넣을 수 있도록 탭 구분 텍스트로 복사합니다.</span><button class="btn pri" id="copy" style="padding:0 18px">표 복사</button></div>
+    <div class="scroll"><table class="big stack"><thead><tr><th>스키장</th><th>지역</th><th>운영시간</th><th>대인 정상가 (주중 / 주말)</th><th>카드할인</th><th>웹캠</th><th>오픈 슬로프</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
+</section>
+
+<style>
+.foot{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.foot div{background:var(--sf);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.foot h2{font-size:17px;margin:0 0 8px}
+.foot ul{margin:0;padding-left:1.1em;color:var(--ink2);font-size:15px}
+.foot li+li{margin-top:6px}
+.snack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--cta);color:var(--ctat);padding:12px 20px;border-radius:12px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;z-index:300}
+.snack.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="foot">
+  <div>
+    <h2>카드할인가 계산 기준</h2>
+    <ul>
+      <li>카드할인가는 각 스키장이 안내한 제휴카드 할인율을 정상가에 곱한 계산값입니다. 현장 결제 시 100원 단위 반올림 등으로 몇십 원 다를 수 있습니다.</li>
+      <li>시기별로 할인율이 다른 곳은 성수기(연말~2월) 할인율로 계산했고, 비수기 할인율은 카드마다 따로 적었습니다.</li>
+      <li>대부분 본인 포함 2~4인까지 적용되며 다른 할인과 중복되지 않습니다.</li>
+      <li>하이원 리조트는 공식 이용요금 페이지에 제휴카드 할인 안내가 없고, 오투리조트의 할인가는 투숙객·지역주민·단체 대상이라 카드할인에서 뺐습니다.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>읽을 때 참고</h2>
+    <ul>
+      <li>지산 포레스트 리조트는 요금·할인 페이지가 비어 있거나 메인으로 넘어가 요금을 확인하지 못했습니다.</li>
+      <li>무주 덕유산 리조트는 주말·공휴일 요금만 받아 주중 요금은 비워 두었습니다.</li>
+      <li>하이원과 곤지암은 요금 페이지에 슬로프 운영 시간대가 글로 적혀 있지 않습니다. 에덴밸리는 오픈 슬로프 전용 페이지가 없어 스키장 안내로 연결했습니다.</li>
+      <li>운영시간과 오픈 슬로프는 날씨에 따라 바뀌니 출발 전 각 스키장 공지를 확인하세요.</li>
+    </ul>
+  </div>
+</section>
+<div class="snack" id="snack" role="status"></div>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+/* p: [권종, 주중, 주말] (null = 미확인), k: 카드 {c:카드사, wd:주중율, we:주말율, t:설명}, s: 막대용 가장 짧은 권종 index */
+const R=[
+{n:"모나용평",r:"강원",loc:"강원 평창",st:"ok",h:"08:30~22:00, 정설 16:30~18:00",p:[["4시간",79000,79000],["6시간",89000,89000],["8시간",99000,99000]],same:1,s:0,
+ k:{c:"신한·하나·농협",wd:.2,we:.2,t:"피크시즌(12/5~3/1) 20%, 하이시즌(개장~12/4, 3/2~폐장) 35%, 본인 포함 4인"},
+ cam:"https://www.yongpyong.co.kr/kor/guide/realTimeNews/ypResortWebcam.do",slope:"https://www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do",src:"https://www.yongpyong.co.kr/kor/skiNboard/utilizationFee/rentCharge.do"},
+{n:"휘닉스 스노우파크",r:"강원",loc:"강원 평창",st:"ok",h:"주간 09:00~16:00, 야간 18:00~22:00, 심야 22:00~23:40 (12/25부터 금·토)",p:[["4시간",89000,89000],["6시간",99000,99000],["야간 18:00~22:00",79000,79000],["심야 18:00~23:40",89000,89000]],same:1,s:0,
+ k:{c:"하나·BC·농협·우리·삼성",wd:.3,we:.3,t:"리프트·렌탈 30%, 중복 할인 불가"},
+ cam:"https://phoenixhnr.co.kr/page/pyeongchang/guide/operation/sketchMovie",slope:"https://phoenixhnr.co.kr/static/pyeongchang/snowpark/slope-lift",src:"https://phoenixhnr.co.kr/static/pyeongchang/guide/price/snowpark"},
+{n:"알펜시아 리조트",r:"강원",loc:"강원 평창",st:"ok",h:"주간 09:00~17:00, 야간 18:30~21:30 (12/19~2/13), 정설 17:00~18:30",p:[["오전·오후 (4시간)",59000,59000],["주간 (8시간)",76000,76000],["야간 (3시간)",46000,46000],["후야 (7시간)",76000,76000]],same:1,s:0,
+ k:{c:"신한·우리",wd:.3,we:.3,t:"성수기 30%, 비수기 주중 40%·주말 30%, 본인 포함 4인. 신한 여성 고객 주중 야간권 50%"},
+ cam:"https://www.alpensia.com/guide/web-cam.do",slope:"https://www.alpensia.com/ski/slope-plan.do",src:"https://www.alpensia.com/ski/use-cost-lift.do"},
+{n:"하이원 리조트",r:"강원",loc:"강원 정선",st:"ok",h:"시간대 표기 없음, 정설 16:00~18:00",p:[["3시간",66000,66000],["4시간",73000,73000],["7시간",88000,88000],["종일권",111000,111000]],same:1,s:0,
+ k:null,kn:"공식 이용요금 페이지에 제휴카드 할인 안내 없음",
+ cam:"https://www.high1.com/ski/slopeView.do?key=749&mode=g",slope:"https://www.high1.com/ski/slopeView.do?key=748&mode=p",src:"https://www.high1.com/ski/contents.do?key=750"},
+{n:"비발디파크 스키월드",r:"강원",loc:"강원 홍천",st:"ok",h:"09:00~익일 03:00 (야간·심야 운영 시), 월요일 심야 미운영, 정설 17:30~19:00",p:[["5시간",75000,91000],["6시간",79000,95000],["7시간",83000,99000]],s:0,
+ k:{c:"신한·KB국민·NH농협·하나·우리",wd:.3,we:.3,t:"리프트·렌탈 30%, 본인 및 동반 3인"},
+ cam:"https://www.sonohotelsresorts.com/skiboard/status",slope:"https://www.sonohotelsresorts.com/skiboard/status",src:"https://www.sonohotelsresorts.com/skiboard/discount"},
+{n:"웰리힐리파크",r:"강원",loc:"강원 횡성",st:"user",h:"주간 09:00~16:30, 야간 18:30~22:00, 심야 22:00~24:00",p:[["4시간",76000,76000],["7시간",91000,91000]],nosplit:1,s:0,
+ k:{c:"신한·하나·농협·BC",wd:null,we:.3,t:"주말 기준 ~12/24·2/10~ 35%, 12/25~2/9 30%"},
+ cam:"",slope:"https://www.wellihillipark.com/snowpark/ski-school/schedule/open-slope",src:"https://www.wellihillipark.com"},
+{n:"엘리시안 강촌",r:"강원",loc:"강원 춘천",st:"ok",h:"실시간 현황에 표기, 정설 17:00~18:30, 발권 마감 야간 23시·심야 01시",p:[["3시간",70000,86000],["4시간",75000,91000],["6시간",85000,101000]],s:0,
+ k:{c:"신한·우리·NH",wd:.3,we:.3,t:"홈페이지·앱 구매 시 성수기(12/19~2/28) 30%, 준성수기 40%. 현장 구매는 성수기 25%·준성수기 35%"},
+ cam:"https://www.elysian.co.kr/about-gangchon/ski",slope:"https://www.elysian.co.kr/about-gangchon/ski",src:"https://www.elysian.co.kr/about-gangchon/ski"},
+{n:"오크밸리 리조트",r:"강원",loc:"강원 원주",st:"user",h:"오전 09:00~13:00, 오후 13:00~17:00, 야간 18:30~23:00 (주말)",p:[["단일 (오전·오후·야간)",66000,66000],["복합 (주간·오후+야간)",80000,80000]],same:1,s:0,
+ k:{c:"농협·신한·우리, 토스 페이스페이",wd:null,we:.3,t:"주말·공휴일 30%"},
+ cam:"https://oakvalley.co.kr/ski/introduction/realtime",slope:"https://oakvalley.co.kr/ski/introduction/slope#open-slope",src:"https://oakvalley.co.kr"},
+{n:"오투리조트",r:"강원",loc:"강원 태백",st:"ok",h:"오전 09:00~13:00, 오후 12:30~16:30, 야간 18:00~21:30 (금·토·공휴일 전날), 정설 16:30~18:00",p:[["반일권",55000,65000],["주간권 (오전+오후, 오후+야간)",72000,82000]],s:0,
+ k:null,kn:"제휴카드 할인 없음. 할인가는 투숙객·지역주민·단체·군경 등 대상 (반일권 33,000 / 39,000)",
+ cam:"https://www.o2resort.com/SKI/liftInfo.jsp#liftwebcam",slope:"https://www.o2resort.com/SKI/slope.jsp",src:"https://www.o2resort.com/new_m/totalPrice_skiLift.jsp"},
+{n:"곤지암 리조트",r:"경기",loc:"경기 광주",st:"ok",h:"텍스트 표기 없음",p:[["2시간",69000,83000],["4시간",81000,96000],["6시간",87000,105000]],s:0,
+ k:{c:"신한·하나",wd:.25,we:.25,t:"26/27시즌 신한·하나카드만 25%"},
+ cam:"https://m.konjiamresort.co.kr/ski/skiLveCam.dev",slope:"https://m.konjiamresort.co.kr/ski/skiLift.dev",src:"https://m.konjiamresort.co.kr/ski/skiInfo.dev"},
+{n:"지산 포레스트 리조트",r:"경기",loc:"경기 이천",st:"no",h:"주간 09:00~17:00, 야간 18:30~24:00, 심야 24:00~02:00",p:[],note:"요금·할인 페이지가 비어 있거나 메인으로 넘어가 미확인",
+ k:null,kn:"미확인",
+ cam:"https://www.jisanresort.co.kr/w/ski/slopes/webcam.asp",slope:"https://www.jisanresort.co.kr/w/ski/slopes/info.asp",src:"https://www.jisanresort.co.kr/w/ski/slopes/schedule.asp"},
+{n:"무주 덕유산 리조트",r:"전북",loc:"전북 무주",st:"user",h:"새벽 07:00~09:00, 주간 09:00~16:00 (오전 09:00~12:00, 오후 12:00~16:00), 야간 18:00~22:00, 자정 22:00~24:00",p:[["3시간",null,77000],["4시간",null,87000],["6시간",null,97000],["3시간 (곤도라 포함)",null,87000],["4시간 (곤도라 포함)",null,99000],["6시간 (곤도라 포함)",null,112000]],s:0,
+ k:{c:"하나·신한·KB·BC·농협",wd:.25,we:.2,t:"주중 25%, 주말 20%"},
+ cam:"",slope:"https://m.mdyresort.com/slope/slope_01.asp",src:""},
+{n:"에덴밸리 리조트",r:"경남",loc:"경남 양산",st:"ok",h:"10:00~22:00, 정설 16:30~18:00, 개장일 추후 공지",p:[["1타임 (4시간)",55000,55000],["2타임 (주간·오후저녁)",77000,77000]],same:1,s:0,
+ k:{c:"농협",wd:.25,we:.15,t:"리프트 주중 25%, 주말 15%, 2인까지"},
+ cam:"https://golf.edenvalley.co.kr/Board/view.asp?location=04",slope:"https://golf.edenvalley.co.kr/Club/view.asp?location=01",src:"https://golf.edenvalley.co.kr/Club/Fare.asp"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won=v=>v==null?"-":v.toLocaleString("ko-KR");
+const disc=(v,r)=>v==null||r==null?null:Math.round(v*(1-r));
+const pct=r=>r==null?"없음":Math.round(r*100)+"%";
+const badge={ok:["공식 확인",""],user:["직접 확인 정보","u"],no:["요금 미확인","no"]};
+const priceText=x=>x.p.length?x.p.map(([k,a,b])=>a==null?`${k} 주말 ${won(b)}`:a===b?`${k} ${won(a)}`:`${k} ${won(a)} / ${won(b)}`).join(", ")+(x.same?" (주중·주말 동일)":x.nosplit?" (주중·주말 구분 미기재)":""):"미확인";
+const cardText=x=>x.k?`${x.k.c}: ${x.k.t}`:x.kn;
+
+const bars=R.filter(x=>x.p.length).map(x=>{const t=x.p[x.s];return{n:x.n,lab:t[0],v:t[2],c:x.k?disc(t[2],x.k.we):null}}).sort((a,b)=>a.v-b.v);
+const mx=Math.max(...bars.map(b=>b.v));
+document.getElementById("bars").innerHTML=bars.map(b=>`<div class="bar"><span>${esc(b.n.replace(/ (리조트|스노우파크|스키월드|포레스트 리조트)$/,""))}</span><div class="t"><div class="f" style="width:${(b.v/mx*100).toFixed(1)}%"></div>${b.c!=null?`<div class="c" style="width:${(b.c/mx*100).toFixed(1)}%"></div>`:""}</div><span class="v">${won(b.v)}<small>${b.c!=null?"카드 "+won(b.c):"카드할인 없음"} · ${esc(b.lab)}</small></span></div>`).join("");
+
+let region="전체",view="card",q="";
+try{view=localStorage.getItem("ski-view")||"card"}catch(e){}
+const regs=["전체","강원","경기","전북","경남"];
+const rg=document.getElementById("regions");
+const drawChips=()=>{rg.innerHTML=regs.map(r=>`<button class="chip" aria-pressed="${r===region}" data-r="${r}">${r}${r==="전체"?"":" "+R.filter(x=>x.r===r).length}</button>`).join("")};
+const list=()=>R.filter(x=>(region==="전체"||x.r===region)&&x.n.includes(q));
+const cell=(v,r)=>v==null?"-":`${won(v)}${r!=null?`<small>카드 ${won(disc(v,r))}</small>`:""}`;
+const link=(u,t,pri)=>`<a class="btn${pri?" pri":""}" href="${esc(u||"#")}" target="_blank" rel="noopener" ${u?"":'aria-disabled="true" tabindex="-1"'}>${u?t:t+" 미확인"}</a>`;
+const card=x=>`<article class="card">
+<div class="ch"><div><h3>${esc(x.n)}</h3><div class="rg">${esc(x.loc)}</div></div><span class="bd ${badge[x.st][1]}">${badge[x.st][0]}</span></div>
+<div><div class="lb">운영시간</div><div class="hr">${esc(x.h)}</div></div>
+<div><div class="lb">대인 리프트 정상가와 카드할인가 (원)</div>${x.p.length?`<table class="pr"><thead><tr><th>권종</th><th>주중</th><th>주말</th></tr></thead><tbody>${x.p.map(([k,a,b])=>`<tr><td>${esc(k)}</td><td>${cell(a,x.k&&x.k.wd)}</td><td>${cell(b,x.k&&x.k.we)}</td></tr>`).join("")}</tbody></table>${x.same?`<p class="note" style="margin-top:6px">주중·주말 정상가 동일</p>`:x.nosplit?`<p class="note" style="margin-top:6px">주중·주말 구분 미기재, 카드할인은 주말 기준</p>`:""}`:`<p class="note">${esc(x.note)}</p>`}</div>
+<div class="cd">${x.k?`<b>제휴카드 ${esc(x.k.c)}</b><br>${esc(x.k.t)}`:esc(x.kn)}</div>
+<div class="acts">${link(x.cam,"웹캠",1)}${link(x.slope,"오픈 슬로프")}${link(x.src,"공식 요금")}</div>
+</article>`;
+const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:"미확인";
+const row=x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.loc)}</td><td>${esc(x.h)}</td><td>${esc(priceText(x))}</td><td>${esc(cardText(x))}</td><td>${a(x.cam,"웹캠")}</td><td>${a(x.slope,"오픈 슬로프")}</td></tr>`;
+
+const render=()=>{
+  const L=list();
+  document.getElementById("cards").innerHTML=L.length?L.map(card).join(""):`<div class="empty">조건에 맞는 스키장이 없습니다.</div>`;
+  document.getElementById("tbody").innerHTML=L.length?L.map(row).join(""):`<tr><td colspan="7">조건에 맞는 스키장이 없습니다.</td></tr>`;
+  document.querySelector("main").hidden=view!=="card";
+  document.getElementById("tableView").hidden=view!=="table";
+  document.getElementById("vCard").setAttribute("aria-pressed",view==="card");
+  document.getElementById("vTable").setAttribute("aria-pressed",view==="table");
+  drawChips();
+};
+rg.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;region=b.dataset.r;render()});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();render()});
+const setView=v=>{view=v;try{localStorage.setItem("ski-view",v)}catch(e){}render()};
+document.getElementById("vCard").addEventListener("click",()=>setView("card"));
+document.getElementById("vTable").addEventListener("click",()=>setView("table"));
+
+const snack=document.getElementById("snack");let st;
+const toast=m=>{snack.textContent=m;snack.classList.add("on");clearTimeout(st);st=setTimeout(()=>snack.classList.remove("on"),1800)};
+document.getElementById("copy").addEventListener("click",async()=>{
+  const head=["스키장","지역","운영시간","대인 정상가 (주중 / 주말)","카드할인","웹캠","오픈 슬로프","요금 출처"].join("\t");
+  const tsv=[head,...list().map(x=>[x.n,x.loc,x.h,priceText(x),cardText(x),x.cam||"미확인",x.slope||"미확인",x.src||"없음"].join("\t"))].join("\n");
+  try{await navigator.clipboard.writeText(tsv);toast("표를 복사했습니다")}catch(e){toast("복사가 막혀 있어요. 표를 직접 선택해 복사해 주세요")}
+});
+render();
+}
+</script>
+</body>
+</html>
